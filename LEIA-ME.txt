@@ -1,0 +1,127 @@
+====================================================================
+ EX4WARE X Light AI — EX4WARE Edition (v1.6.2)
+ Build comunitário do Light AI, re-skinado pela EX4WARE
+====================================================================
+
+Baseado no Light AI v1.6.2 de axiomgitt (licença MIT):
+  https://github.com/axiomgitt/Light-Probe-Clash-Royale-AI
+
+Isto NÃO é um lançamento oficial do Light AI. É um fork visual feito pela
+comunidade EX4WARE. Toda a inteligência (probe, leitura de deck, modelos,
+bridges e lógica do jogo) é do Light AI original. Créditos completos em
+CREDITS.md e licença em LICENSE (ambos dentro do app).
+
+  EX4WARE Discord: https://discord.gg/zJe4hQSc2G
+  Light AI (upstream): https://github.com/axiomgitt/Light-Probe-Clash-Royale-AI
+  Light AI Discord: https://discord.gg/cQN77Ngv7
+
+--------------------------------------------------------------------
+ O QUE VEM NA PASTA
+--------------------------------------------------------------------
+  EX4WARE-X-Light-AI-1.6.2.exe   O app inteiro em um único arquivo.
+                                 Runtime Python, ferramentas, interface e
+                                 código já vêm dentro dele. Não precisa
+                                 instalar Python nem nada.
+  SHA256SUMS.txt                 Hash SHA-256 do EXE.
+
+Distribuição somente EXE: o código-fonte do app não é distribuído e o
+aplicativo só é publicado como este executável compilado (bytecode).
+
+--------------------------------------------------------------------
+ INSTALAÇÃO / PRIMEIRO USO (Windows 10/11 x64)
+--------------------------------------------------------------------
+  1. Baixe EX4WARE-X-Light-AI-1.6.2.exe e clique duas vezes nele.
+     O build não é assinado digitalmente, então o Windows SmartScreen pode
+     aparecer: clique em "Mais informações" -> "Executar assim mesmo".
+  2. Na primeira execução o próprio EXE descompacta o app em
+       %LOCALAPPDATA%\EX4WARE X Light AI\app
+     Uma janelinha do EX4WARE mostra o progresso (só nessa primeira vez,
+     leva cerca de um minuto). Depois o app abre sozinho.
+  3. Nas próximas vezes é só abrir o EX4WARE-X-Light-AI-1.6.2.exe de novo:
+     ele confere o app instalado e abre a janela na hora, sem extrair tudo.
+     Você pode guardar só esse EXE (na pasta Downloads, Desktop, etc.).
+  4. Não mova nem apague a pasta %LOCALAPPDATA%\EX4WARE X Light AI: é onde
+     ficam o app instalado, suas configurações, histórico e modelos.
+  5. Se já existia uma instalação antiga da EX4WARE (Setup em
+     %LOCALAPPDATA%\Programs\EX4WARE X Light AI), a primeira execução copia
+     automaticamente configurações, conta local, histórico, replays e
+     modelos baixados dessa pasta antiga e depois remove a instalação
+     antiga em silêncio. Pastas do Light AI original e de outros projetos
+     não são tocadas.
+  6. Precisa do Microsoft Edge WebView2 Runtime (o Windows 10/11 atual já
+     traz; se faltar, o próprio app avisa e oferece o instalador gratuito).
+
+  Pasta de dados alternativa (avançado, opcional):
+     defina a variável de ambiente EX4WARE_HOME=C:\minha\pasta antes de
+     abrir o EXE para usar outra pasta no lugar de %LOCALAPPDATA%\EX4WARE X Light AI.
+     Flags de linha de comando: --home <pasta>, --extract-only (só extrai),
+     --no-migrate (não copia nem remove instalação antiga).
+
+--------------------------------------------------------------------
+ PRIMEIRO USO
+--------------------------------------------------------------------
+  1. Abra o app. Primeiro aparece a tela de carregamento da EX4WARE
+     (logo, barra de progresso e o status real do backend EX4WARE AI).
+     Se o backend não responder, ela mostra o erro e um botão RETRY.
+  2. Em seguida vem a escolha de idioma: Português (Brasil) ou English.
+     Essa tela aparece sempre depois do carregamento (o projeto é global;
+     o padrão é English). A interface inteira, o tutorial e os avisos passam a falar o idioma
+     escolhido. Dá para trocar depois em Ajustes e configuração >
+     Idioma e tutorial ("Mudar para English" / "Mudar para Português").
+  3. Depois de confirmar o idioma, entra o tour de início rápido
+     (Início rápido, 6 passos, obrigatório):
+       Passo 1: abra o MuMu Player (ou busque no PC) e clique em Continuar
+       Passo 2: abra o Clash Royale no MuMu e clique em Continuar
+       Passo 3: clique em "Ajustes e configuração" no menu lateral
+       Passo 4: clique na aba "Verificar configuração"
+       Passo 5: clique em "Verificar configuração" e espere o resultado
+       Passo 6: clique em "Concluir e liberar JOGAR" (o app volta para
+       Jogar e é liberado)
+     O tour só avança clicando nos botões de verdade; Esc não fecha.
+     Para rever depois: Ajustes e configuração > Idioma e tutorial >
+     "Rever tutorial".
+  4. Se a sua instalação ainda não tem modelo, o app baixa sozinho o
+     modelo padrão (v7_upd_300.pt, ~65 MB) ou use "Modelos e Bridges"
+     para instalar/trocar de modelo (baixados das páginas dos autores
+     e conferidos por hash).
+  5. Na primeira vez que o app pedir, aparece a pergunta "Help Light AI
+     get stronger" (compartilhar suas batalhas para treinar o modelo).
+     É opcional e fica desligado se você clicar "No thanks". Se aceitar,
+     os dados vão para o servidor do projeto original
+     (telemetry.ofthevalley.cc).
+  6. Confira o modelo e o bridge e use "Verificar configuração" para
+     ver se está tudo pronto (MuMu / leitor rootless / deck).
+  7. Clique em JOGAR (F5).
+
+--------------------------------------------------------------------
+ OBSERVAÇÕES IMPORTANTES
+--------------------------------------------------------------------
+  * Uso educacional. Não use em ladder/ranqueada. Existe risco real de
+    banimento da sua conta — o risco é seu.
+  * O auto-update do Light AI original foi desligado nesta edição de
+    propósito: uma atualização oficial sobrescreveria o tema e o ícone
+    da EX4WARE. Atualizações chegam como um novo EXE da EX4WARE (baixe o
+    novo e rode; ele substitui o app instalado mantendo seus dados).
+  * Idioma e tutorial ficam guardados no armazenamento local da janela
+    (app\agent\runs\webview\EBWebView), não no launcher_prefs.json:
+    "ex4_lang" = pt ou en e "ex4_tut" = 3 depois do tour (versão atual
+    do tour; valores antigos como 1 rodam o tour atual uma vez após a
+    escolha do idioma). A tela de idioma aparece sempre depois do
+    carregamento. Apagar a pasta app\agent\runs\webview zera idioma e
+    tutorial.
+  * Se o app estiver aberto durante uma atualização para um EXE mais novo,
+    feche-o antes: o EXE precisa substituir a pasta app.
+  * Desinstalar: feche o app e apague a pasta
+    %LOCALAPPDATA%\EX4WARE X Light AI (e o EXE onde você o guardou).
+    Isso apaga também modelos, histórico, replays e configurações.
+  * Registro de diagnóstico do carregador: %LOCALAPPDATA%\EX4WARE X Light AI\launcher.log
+    (só é criado se algo der errado).
+
+--------------------------------------------------------------------
+ CRÉDITOS
+--------------------------------------------------------------------
+  Light AI — axiomgitt e contribuidores (MIT)
+  EX4WARE Edition — tema, ícone, marca e empacotamento EX4WARE
+  O código original e os créditos de terceiros permanecem em LICENSE,
+  CREDITS.md e nos headers dos arquivos (incluídos dentro do EXE).
+====================================================================
